@@ -40,6 +40,27 @@ namespace MohawkGame2D
             );
 
             Position += direction * Speed * Time.DeltaTime;
+            
+            // Keep submarine within the window boundaries
+            if (Position.X < 50)
+            {
+                Position.X = 50;
+            }
+
+            if (Position.X > 750)
+            {
+                Position.X = 750;
+            }
+
+            if (Position.Y < 20)
+            {
+                Position.Y = 20;
+            }
+
+            if (Position.Y > 580)
+            {
+                Position.Y = 580;
+            }
         }
-    }
-}
+     }
+  }
