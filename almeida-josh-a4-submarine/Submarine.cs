@@ -15,5 +15,18 @@ namespace MohawkGame2D
             Position = new Vector2(400, 300);
             Speed = 200;
         }
+        // Draw the submarine
+        public void DrawSubmarine()
+        {
+            // Yellow submarine body
+            Draw.FillColor = new Color(245, 190, 50);
+            Draw.LineColor = Color.Black;
+            Draw.LineSize = 3;
+            Draw.Ellipse(Position, new Vector2(100, 40));
+
+            // Submarine window
+            Draw.FillColor = new Color(90, 200, 230);
+            Draw.Circle(Position + new Vector2(15, 0), 10);
+        }
     }
 }
