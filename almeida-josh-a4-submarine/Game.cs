@@ -20,6 +20,8 @@ namespace MohawkGame2D
         {
             Window.ClearBackground(5, 45, 75);
             
+            submarine.MoveSubmarine();
+
             submarine.DrawSubmarine();
         }
     }

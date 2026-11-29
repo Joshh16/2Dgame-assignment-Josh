@@ -28,5 +28,18 @@ namespace MohawkGame2D
             Draw.FillColor = new Color(90, 200, 230);
             Draw.Circle(Position + new Vector2(15, 0), 10);
         }
+
+        // Move submarine using WASD
+        public void MoveSubmarine()
+        {
+            Vector2 direction = Input.GetAxis2(
+                KeyboardKey.A, //Left
+                KeyboardKey.D, //Right
+                KeyboardKey.W, //Up
+                KeyboardKey.S //Down
+            );
+
+            Position += direction * Speed * Time.DeltaTime;
+        }
     }
 }
