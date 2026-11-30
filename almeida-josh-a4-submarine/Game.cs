@@ -18,6 +18,10 @@ namespace MohawkGame2D
 
         // Sample counter
         private int samplesCollected = 0;
+
+        // Track win and lose conditions
+        private bool gameWon = false;
+        private bool gameOver = false;
         public void Setup()
         {
             Window.SetSize(800, 600);
@@ -40,13 +44,17 @@ namespace MohawkGame2D
         public void Update()
         {
             Window.ClearBackground(5, 45, 75);
-            
-            submarine.MoveSubmarine();
 
+            // Move submarine while game is active
+            if (!gameWon && !gameOver)
+            {
+
+                submarine.MoveSubmarine();
+            } 
             // Check for hitboxes and draw samples
             for (int i = 0; i < samples.Length; i++)
             {
-                if (!samples[i].IsCollected())
+                if (!gameWon && !gameOver && !samples[i].IsCollected())
                 {
                     float distance = Vector2.Distance(
                         submarine.Position,
@@ -70,36 +78,69 @@ namespace MohawkGame2D
             // Move and draw all four jellyfish
             for (int i = 0; i < jellyfish.Length; i++)
             {
-                jellyfish[i].MoveJellyfish();
+                if (!gameWon && !gameOver)
+                {
+                    jellyfish[i].MoveJellyfish();
+                }                
+                    
                 jellyfish[i].DrawJellyfish();
-                float distance = Vector2.Distance(
-                submarine.Position,
-                jellyfish[i].GetPosition()
+                
+                if (!gameWon && !gameOver)
+                { 
+                    float distance = Vector2.Distance(
+                    submarine.Position,
+                    jellyfish[i].GetPosition()
             );
+               
                 // Check submarine hitbox for jellyfish collisions
                 if (distance < 55)
                 {
                     touchingJellyfish = true;
                 }
             }
-            
-            // Remove one life when a new collision occurs
-            if (touchingJellyfish && !submarineTouchingJellyfish && lives > 0)
-            {
+
+                // Remove one life when a new collision occurs
+                if (!gameWon && !gameOver && touchingJellyfish && !submarineTouchingJellyfish && lives > 0)
+                {
                 lives--;
 
                 Console.WriteLine("Lives remaining: " + lives);
             }
 
-            // Remember whether the submarine is touching an enemy
-            submarineTouchingJellyfish = touchingJellyfish;
-            
-            
-            submarine.DrawSubmarine();
+                // Remember whether the submarine is touching an enemy
+                if (!gameWon && !gameOver)
+                {
+                    submarineTouchingJellyfish = touchingJellyfish;
+                }
+
+                // Check losing and winning conditions
+                if (lives <= 0)
+                {
+                    gameOver = true;
+                }
+                else if (samplesCollected >= samples.Length)
+                {
+                    gameWon = true;
+                }
+
+                // Draw submarine
+                submarine.DrawSubmarine();
 
             // Draw lives and sample counters
             Text.Draw("Lives:" + lives, new Vector2(20, 20));
             Text.Draw("Samples:" + samplesCollected + "/5", new Vector2(590, 560));
+                // Display winning message
+                if (gameWon)
+                {
+                    Text.Draw("YOU WIN!", new Vector2(350, 280));
+                }
+
+                // Display losing message
+                if (gameOver)
+                {
+                    Text.Draw("GAME OVER!", new Vector2(330, 280));
+                }
+            }
         }
     }
  }
