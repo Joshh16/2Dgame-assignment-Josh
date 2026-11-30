@@ -15,6 +15,7 @@ namespace MohawkGame2D
         // Player lives and collision tracking
         private int lives = 3;
         private bool submarineTouchingJellyfish = false;
+        private float damageCooldown = 0;
 
         // Sample counter
         private int samplesCollected = 0;
@@ -44,6 +45,17 @@ namespace MohawkGame2D
         public void Update()
         {
             Window.ClearBackground(5, 45, 75);
+
+            // Update collision cooldown
+            if (damageCooldown > 0)
+            {
+                damageCooldown -= Time.DeltaTime;
+
+                if (damageCooldown < 0)
+                {
+                    damageCooldown = 0;
+                }
+            }
 
             // Move submarine while game is active
             if (!gameWon && !gameOver)
@@ -100,12 +112,15 @@ namespace MohawkGame2D
             }
 
                 // Remove one life when a new collision occurs
-                if (!gameWon && !gameOver && touchingJellyfish && !submarineTouchingJellyfish && lives > 0)
+                if (touchingJellyfish && !submarineTouchingJellyfish && damageCooldown <= 0 && lives > 0)
                 {
-                lives--;
+                    lives--;
+                    damageCooldown = 2.0f;
 
-                Console.WriteLine("Lives remaining: " + lives);
+                    Console.WriteLine("Lives remaining: " + lives);
             }
+                // Remember whether the submarine is touching an enemy
+                submarineTouchingJellyfish = touchingJellyfish;
 
                 // Remember whether the submarine is touching an enemy
                 if (!gameWon && !gameOver)
