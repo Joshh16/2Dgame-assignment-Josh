@@ -11,6 +11,10 @@ namespace MohawkGame2D
         private Submarine submarine = new Submarine();
         private Sample[] samples = new Sample[5];
         private Jellyfish[] jellyfish = new Jellyfish[4];
+
+        // Player lives and collision tracking
+        private int lives = 3;
+        private bool submarineTouchingJellyfish = false;
         public void Setup()
         {
             Window.SetSize(800, 600);
@@ -56,12 +60,36 @@ namespace MohawkGame2D
                 samples[i].DrawSample();
             }
             
+            // Check for jellyfish collisions
+            bool touchingJellyfish = false;
+
             // Move and draw all four jellyfish
             for (int i = 0; i < jellyfish.Length; i++)
             {
                 jellyfish[i].MoveJellyfish();
                 jellyfish[i].DrawJellyfish();
+                float distance = Vector2.Distance(
+                submarine.Position,
+                jellyfish[i].GetPosition()
+            );
+                // Check submarine hitbox for jellyfish collisions
+                if (distance < 55)
+                {
+                    touchingJellyfish = true;
+                }
             }
+            
+            // Remove one life when a new collision occurs
+            if (touchingJellyfish && !submarineTouchingJellyfish && lives > 0)
+            {
+                lives--;
+
+                Console.WriteLine("Lives remaining: " + lives);
+            }
+
+            // Remember whether the submarine is touching an enemy
+            submarineTouchingJellyfish = touchingJellyfish;
+            
             
             submarine.DrawSubmarine();
         }
