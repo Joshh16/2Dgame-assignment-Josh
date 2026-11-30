@@ -10,6 +10,7 @@ namespace MohawkGame2D
     {
         private Submarine submarine = new Submarine();
         private Sample[] samples = new Sample[5];
+        private Jellyfish[] jellyfish = new Jellyfish[4];
         public void Setup()
         {
             Window.SetSize(800, 600);
@@ -21,6 +22,12 @@ namespace MohawkGame2D
             samples[2] = new Sample(new Vector2(150, 450));
             samples[3] = new Sample(new Vector2(650, 450));
             samples[4] = new Sample(new Vector2(400, 150));
+
+            // Four jellyfish enemies
+            jellyfish[0] = new Jellyfish(new Vector2(100, 200), true);
+            jellyfish[1] = new Jellyfish(new Vector2(700, 275), false);
+            jellyfish[2] = new Jellyfish(new Vector2(200, 350), true);
+            jellyfish[3] = new Jellyfish(new Vector2(600, 500), false);
         }
         
         public void Update()
@@ -48,7 +55,14 @@ namespace MohawkGame2D
 
                 samples[i].DrawSample();
             }
-
+            
+            // Move and draw all four jellyfish
+            for (int i = 0; i < jellyfish.Length; i++)
+            {
+                jellyfish[i].MoveJellyfish();
+                jellyfish[i].DrawJellyfish();
+            }
+            
             submarine.DrawSubmarine();
         }
     }
