@@ -105,7 +105,7 @@ namespace MohawkGame2D
             );
                
                 // Check submarine hitbox for jellyfish collisions
-                if (distance < 55)
+                if (distance < 35)
                 {
                     touchingJellyfish = true;
                 }

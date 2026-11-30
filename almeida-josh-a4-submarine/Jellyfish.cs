@@ -15,7 +15,7 @@ namespace MohawkGame2D
         public Jellyfish(Vector2 startPosition, bool movingRight)
         {
             position = startPosition;
-            speed = 65;
+            speed = 200;
 
             if (movingRight)
             {
