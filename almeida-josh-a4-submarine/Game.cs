@@ -29,14 +29,27 @@ namespace MohawkGame2D
             
             submarine.MoveSubmarine();
 
-            // Draw all five samples
+            // Check for hitboxes and draw samples
             for (int i = 0; i < samples.Length; i++)
             {
+                if (!samples[i].IsCollected())
+                {
+                    float distance = Vector2.Distance(
+                        submarine.Position,
+                        samples[i].GetPosition()
+                    );
+
+                    // Collect sample when submarine touches it
+                    if (distance < 45)
+                    {
+                        samples[i].Collect();
+                    }
+                }
+
                 samples[i].DrawSample();
             }
 
             submarine.DrawSubmarine();
         }
     }
-
-}
+ }
