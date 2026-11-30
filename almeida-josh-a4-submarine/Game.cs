@@ -15,6 +15,9 @@ namespace MohawkGame2D
         // Player lives and collision tracking
         private int lives = 3;
         private bool submarineTouchingJellyfish = false;
+
+        // Sample counter
+        private int samplesCollected = 0;
         public void Setup()
         {
             Window.SetSize(800, 600);
@@ -54,6 +57,7 @@ namespace MohawkGame2D
                     if (distance < 45)
                     {
                         samples[i].Collect();
+                        samplesCollected++;
                     }
                 }
 
@@ -92,6 +96,10 @@ namespace MohawkGame2D
             
             
             submarine.DrawSubmarine();
+
+            // Draw lives and sample counters
+            Text.Draw("Lives:" + lives, new Vector2(20, 20));
+            Text.Draw("Samples:" + samplesCollected + "/5", new Vector2(590, 560));
         }
     }
  }
