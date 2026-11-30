@@ -24,6 +24,12 @@ namespace MohawkGame2D
             Draw.LineSize = 3;
             Draw.Ellipse(Position, new Vector2(100, 40));
 
+            // Draw submarine front light
+            Draw.FillColor = new Color(255, 255, 150);
+            Draw.LineColor = Color.Black;
+            Draw.LineSize = 1;
+            Draw.Circle(Position + new Vector2(42, 0), 5);
+
             // Submarine window
             Draw.FillColor = new Color(90, 200, 230);
             Draw.Circle(Position + new Vector2(15, 0), 10);
